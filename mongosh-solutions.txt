@@ -1,0 +1,28 @@
+// 1. Explicit Collection named "books" with non-empty title validation
+db.createCollection("books", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["title"],
+      properties: {
+        title: {
+          bsonType: "string",
+          minLength: 1,
+          description: "title must be a non-empty string"
+        }
+      }
+    }
+  }
+})
+
+// 2. Implicit Collection named "authors" by inserting data directly
+db.authors.insertOne({
+  name: "Author1",
+  nationality: "British"
+})
+
+// 3. Capped Collection named "logs" with size limit of 1MB (1048576 bytes)
+db.createCollection("logs", {
+  capped: true,
+  size: 1048576
+})
